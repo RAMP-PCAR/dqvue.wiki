@@ -351,13 +351,29 @@ dv.setChartData(chartData);
 
 ##### dv-root
 
-Marks the root node of a DV instance, so the DV reference can be retreived using an API call.
+Marks the root node of a DV instance. Each DV instance must be marked with `dv-root`. Nesting DV instances is not allowed.
 
 ```html
 // index.html
 <div dv-root>
   {{ message }}
 </div>
+```
+
+##### dv-id
+
+Used to retrieve a DV instance using an API call.
+
+```html
+// index.html
+<div dv-root dv-id="dv1">
+  {{ message }}
+</div>
+```
+
+```js
+// index.js
+const dv = DQV.get('dv1');
 ```
 
 ##### dv-data: string
@@ -377,15 +393,15 @@ Marks the root node of a DV instance, to allow setting chart config/data the Hig
 
 ```html
 // index.html
-<div dv-root dv-id="dv1">
-  <dv-chart dv-chart-id="chart1"></dv-chart>
+<div dv-root dv-id="dv2">
+  <dv-chart dv-chart-id="chart2"></dv-chart>
 </div>
 ```
 
 ```js
 // index.js
-const dv = DQV.get('dv1');
-const chart = dv.getChart('chart1');
+const dv = DQV.get('dv2');
+const chart = dv.getChart('chart2');
 ```
 
 ##### dv-chart-config: string
