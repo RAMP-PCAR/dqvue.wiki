@@ -54,7 +54,7 @@ window.dvChartConfig2 = {
       }]
     }
 };
-window.dvChartData2 = [29.9, 71.5, 106.4, 129.2, 144.0, 176.0, 135.6, 148.5, 216.4, 194.1, 95.6, 54.4];  
+window.dvChartData2 = [[29.9, 71.5, 106.4, 129.2, 144.0, 176.0, 135.6, 148.5, 216.4, 194.1, 95.6, 54.4]];
 </script>
 <script src="https://eccc.cdn.ca/dqv@1.0.0.js"></script>
 
@@ -174,9 +174,8 @@ const data = {
 const chartConfig = {
 	dvChart5_1: {
       xAxis: {
-        categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
-        ]
-      },
+        categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    },
 
       series: [{
         data: [29.9, 71.5, 106.4, 129.2, 144.0, 176.0, 135.6, 148.5, 216.4, 194.1, 95.6, 54.4],
@@ -225,7 +224,7 @@ const chartConfig = {
  };
   
 const chartData = {
-  dvChart6: [29.9, 71.5, 106.4, 129.2, 144.0, 176.0, 135.6, 148.5, 216.4, 194.1, 95.6, 54.4]
+    dvChart6: [[29.9, 71.5, 106.4, 129.2, 144.0, 176.0, 135.6, 148.5, 216.4, 194.1, 95.6, 54.4]]
 };
 
 const dv: DVInstance = new DQV();
@@ -322,7 +321,7 @@ const chartConfig = {
   };
 
 const chartData = {
-    dvChart8_1: [29.9, 71.5, 106.4, 129.2, 144.0, 176.0, 135.6, 148.5, 216.4, 194.1, 95.6, 54.4]
+    dvChart8_1: [[29.9, 71.5, 106.4, 129.2, 144.0, 176.0, 135.6, 148.5, 216.4, 194.1, 95.6, 54.4]]
 };
 
 // a DV instances will not auto-mount when declared on the page without data or config
@@ -454,18 +453,38 @@ This call will re-compile and re-mount the DV instance.
 
 ##### setChartData(data: object | { chartId } : { chartId : object })
 
-Called against a DV instance. Sets data for all the charts or a specific chart available in the instance (it's not possible to provide chart config  in its data):
+Called against a DV instance. Sets data for all the charts or a specific chart available in the instance (it's not possible to provide chart config  in its data). 
+
+Each chart data object is an array of data arrays, one for each series of the chart.
 
 ```js
+
+const newConfig = {
+  ...,
+  series: [{
+         type: 'column'
+      },
+      {
+         type: 'line'
+      }]
+};
+
+const newData = {
+  chart1: [
+    [1,2,3,4],
+    [5,6,7,8]
+  ]
+};
+
 const dv: DVInstance = new DQV({ ... });
+
 dv.setChartConfig(newConfig);
 dv.setChartData(newData);
 
 // or 
 
-const dv: DVInstance = new DQV({ ... });
 dv.setChartConfig(newConfig);
-dv.setChartData({ charId: newData });
+dv.setChartData({ chart1: newData.chart1 });
 ```
 
 This call will re-compile and re-mount the DV instance.
@@ -480,3 +499,5 @@ dv.mount(element);
 ```
 
 Calling on already mounted instance will remove the existing instance, re-compile, and re-mount on (inside?) the new target.
+
+
