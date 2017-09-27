@@ -6,6 +6,7 @@ The template is defined on the HTML page itself and data is passed to it by refe
 
 Here, the chart data prodided as part of the chart's config object and as a reference on the global scope:
 ```html
+// index.html
 <!-- data (section and chart both) and chart config objects available on the global scope directly referenced in the template -->
 <script>
 window.dvData1 = {
@@ -37,6 +38,7 @@ window.dvChartConfig1 = {
 
 The chart data can be referenced separately from the chart's config object:
 ```html
+// index.html
 <script>
 window.dvData2 = {
     title: "Hi",
@@ -67,6 +69,7 @@ window.dvChartData2 = [[29.9, 71.5, 106.4, 129.2, 144.0, 176.0, 135.6, 148.5, 21
 
 Template and chart data are provided via a callback function:
 ```html
+// index.html
 <!-- the template references functions available on the global scope which return data (section and chart both) and chart config (either a plain object of a Promise) -->
 <script>
 window.getDVData3 = () => ({
@@ -99,6 +102,7 @@ window.getDVChartConfig3 = () => ({
 
 When creating a standalone chart without a template section, there is no need to provide data object to the `dv-root`:
 ```html
+// index.html
 <script>
 window.getDVChartConfig4_1 = () => ({
       xAxis: {
@@ -123,6 +127,7 @@ window.getDVChartConfig4_1 = () => ({
 Just a template, without a chart:
 
 ```html
+// index.html
 <script>
 window.getDVData4_2 = {
     title: "Hi",
@@ -142,6 +147,7 @@ No extra JavaScript code is required in this setup - DV instances will be auto-b
 DV instances can be retreived using their ids specified in the template; if no id was specified, DQV global all exposes all available DV instances.
 
 ```js
+// index.js
 DQV.getDV(id: string): DVInstance
 DQV.allDVs(): DVInstancep[]
 ```
@@ -151,12 +157,14 @@ DQV.allDVs(): DVInstancep[]
 The template, data and chart config can be provided using API calls. DQV exposes a single global object name `DQV`.
 
 ```html
+// index.html
 <script src="https://eccc.cdn.ca/dqv@1.0.0.js"></script>
 
 <div id="dvMountPoint1"></div>
 ```
 
 ```js
+// index.js
 const template = `<div dv-id="dv5">
   <h2>{{ title }}</h2>
   <p>{{ message }}</p>
@@ -205,6 +213,7 @@ dv.mount(document.getElementById('dvMountPoint1'));
 If chart data is not supplied with the chart config, it needs to be set separately:
 
 ```js
+// index.js
 const template = `<div dv-id="dv6">
   <dv-chart dv-chart-id="dvChart6"></dv-chart>
 </div>`;
@@ -239,6 +248,7 @@ const dv: DVInstance = new DQV({template, chartConfig, chartData});
 If there are several charts in a DV instance, chart data and configs can also be set per chart individually. 
 
 ```js
+// index.js
 const template = `<div dv-id="dv7">
   <dv-chart dv-chart-id="dvChart7"></dv-chart>
 </div>`;
@@ -251,6 +261,7 @@ dv.setChartData({ dvChart7: chartData });
 Even an empty DV instance can be mounted, but it will be rendered, well, empty.
 
 ```js
+// index.js
 // default template = ""
 // default data = {}
 // default chartConfig = {}
@@ -265,6 +276,7 @@ Calling `setData()`, `setChartConfig()`, `setChartData()` or `setTemplate()` aft
 It's possible to change data belonging to the template inline, without calling `setData()`, but that won't work for charts.
 
 ```js
+// index.js
 const data = {
     title: "Hi",
     message: "This is the first DV instance and a simple chart."
@@ -412,6 +424,7 @@ chartData: object // top-level properties are named to match chart ids from the 
 ```
 
 ```js
+// index.js
 const dv: DVInstance = new DQV({ template, data, chartConfig, dataConfig });
 ```
 
@@ -420,6 +433,7 @@ const dv: DVInstance = new DQV({ template, data, chartConfig, dataConfig });
 Called against a DV instance. Sets its template, re-compiles, and re-mounts the instance:
 
 ```js
+// index.js
 const dv: DVInstance = new DQV({ ... });
 dv.setTemplate(newTemplate);
 ```
@@ -429,6 +443,7 @@ dv.setTemplate(newTemplate);
 Called against a DV instance. Sets its data, re-compiles, and re-mounts the instance:
 
 ```js
+// index.js
 const dv: DVInstance = new DQV({ ... });
 dv.setData(newTemplate);
 ```
@@ -440,6 +455,7 @@ This call will re-compile and re-mount the DV instance.
 Called against a DV instance. Sets configs for all the charts or a specific chart available in the instance (it's possible to provide chart data in its config):
 
 ```js
+// index.js
 const dv: DVInstance = new DQV({ ... });
 dv.setChartConfig(newConfig);
 
@@ -458,7 +474,7 @@ Called against a DV instance. Sets data for all the charts or a specific chart a
 Each chart data object is an array of data arrays, one for each series of the chart.
 
 ```js
-
+// index.js
 const newConfig = {
   ...,
   series: [{
@@ -494,6 +510,7 @@ This call will re-compile and re-mount the DV instance.
 Called against a DV instance. Compiles and mounts a DV instance on (inside?) the element provided:
 
 ```js
+// index.js
 const dv: DVInstance = new DQV({ ... });
 dv.mount(element);
 ```
