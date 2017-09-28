@@ -4,7 +4,7 @@
 
 The template is defined on the HTML page itself and data is passed to it by reference.
 
-Here, the chart data prodided as part of the chart's config object and as a reference on the global scope:
+Here, the chart data is provided as part of the chart's config object which is referenced on the global scope:
 ```html
 // index.html
 <!-- data (section and chart both) and chart config objects available on the global scope directly referenced in the template -->
@@ -67,7 +67,7 @@ window.dvChartData2 = [[29.9, 71.5, 106.4, 129.2, 144.0, 176.0, 135.6, 148.5, 21
   <dv-chart dv-chart-data="dvChartData2" dv-chart-config="dvChartConfig2"></dv-chart>
 ```
 
-Template and chart data are provided via a callback function:
+Template and chart config can be provided via a callback function:
 ```html
 // index.html
 <!-- the template references functions available on the global scope which return data (section and chart both) and chart config (either a plain object of a Promise) -->
@@ -142,19 +142,19 @@ window.getDVData4_2 = {
 </div>
 ```
 
-No extra JavaScript code is required in this setup - DV instances will be auto-bootstrapped when their respective data/configs become available.
+No extra JavaScript code is required with this setup - DV instances will be auto-bootstrapped when their respective data/configs become available.
 
-DV instances can be retreived using their ids specified in the template; if no id was specified, DQV global all exposes all available DV instances.
+DV instances can be retrieved using their ids specified in the template; if no id was specified, the DQV global object exposes all available DV instances.
 
 ```js
 // index.js
 DQV.getDV(id: string): DVInstance
-DQV.allDVs(): DVInstancep[]
+DQV.allDVs(): DVInstance[]
 ```
 
 #### Programmatic
 
-The template, data and chart config can be provided using API calls. DQV exposes a single global object name `DQV`.
+The template, data and chart config can be provided using API calls. DQV exposes a single global object name `DQV` which works as a constructor for DV instances.
 
 ```html
 // index.html
@@ -245,7 +245,7 @@ dv.setChartData(chartData);
 const dv: DVInstance = new DQV({template, chartConfig, chartData});
 ```
 
-If there are several charts in a DV instance, chart data and configs can also be set per chart individually. 
+If there are several charts in a DV instance, chart data and configs can also be set individually for each chart.
 
 ```js
 // index.js
@@ -389,7 +389,7 @@ Points to the data source (object or function) for the DV instance on the global
 
 ##### dv-chart-id: string
 
-Marks the root node of a DV instance, to allow setting chart config/data the Highcharts reference can be retreived using an API call.
+Used to set chart's config and data object; the Highcharts reference can be retreived using an API call.
 
 ```html
 // index.html
@@ -401,7 +401,9 @@ Marks the root node of a DV instance, to allow setting chart config/data the Hig
 ```js
 // index.js
 const dv = DQV.get('dv2');
-const chart = dv.getChart('chart2');
+dv.setChartData({ chart2: chartData });
+
+const chart = dv.getChart('chart2'); // returns an instance of Highcharts chart
 ```
 
 ##### dv-chart-config: string
@@ -441,7 +443,7 @@ chartData: object // top-level properties are named to match chart ids from the 
 
 ```js
 // index.js
-const dv: DVInstance = new DQV({ template, data, chartConfig, dataConfig });
+const dv: DVInstance = new DQV({ template, data, chartConfig, chartData });
 ```
 
 ##### setTemplate(template: string)
@@ -532,5 +534,4 @@ dv.mount(element);
 ```
 
 Calling on already mounted instance will remove the existing instance, re-compile, and re-mount on (inside?) the new target.
-
 
