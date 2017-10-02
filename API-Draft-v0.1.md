@@ -487,7 +487,7 @@ dv.dismount().mount(element2);
 
 ###### remount(): DVSection
 
-A shortcut to dismount and mount the DV Section on the same element.
+A shortcut to dismount and mount the DV Section on the same element. 
 
 ```
 // index.js
@@ -644,10 +644,14 @@ Need to call `update` on the DVChart instance or `remount` on its parent DVSecti
 Reloads the Highcharts instance by providing it with the updated `config` object.
 Highcharts does create direct binding and cannot detect changes to the `config` and `data` properties automatically.
 
+This is cheaper then calling `remount` on the parent DV Instance if only the chart data has changed.
+
 ```js
 // index.js
 const dvchart: DVChart = new DQV.Chart({ config: newConfig });
 const dv: DVSection = new DQV.Section({ charts: dvchart });
+
+newConfig.title = 'new title';
 
 dvchart.update();
 ```
