@@ -373,7 +373,7 @@ Points to the data source (object) for the DV Chart on the global scope. A chart
 
 ##### DQV.Section
 
-###### constructor({ id: string, template: string | Promise<object>, data: object | Promise<object>, charts: DVChart |DVChart[] }): DVSection
+###### constructor({ id: string, template: string | Promise<object>, data: object | Promise<object>, charts: DVChart |DVChart[], automount: HTMLElement }): DVSection
 
 Creates a new instance of DV Section; takes a single optional argument in the form of:
 
@@ -381,7 +381,8 @@ Creates a new instance of DV Section; takes a single optional argument in the fo
 id: string, // generated or pulled from the declarative template if not provided
 template: string | Promise<string>, // valid HTML string
 data: object | Promise<object>, // free form object to provide data to the template,
-charts: DVChart | DVChart[]
+charts: DVChart | DVChart[],
+automount: HTMLElement // if provided, the section will mount immediatelly
 ```
 
 ```js
@@ -448,7 +449,7 @@ const dvchart = dv.charts['dvchartid'];
 
 ###### mount(element: HTMLelement): DVSection
 
-Called against a DV Section. Compiles and mounts this section inside the element provided:
+Called against a DV Section. Compiles and mounts this section replacing the element provided:
 
 ```js
 // index.js
@@ -457,6 +458,42 @@ dv.mount(element);
 ```
 
 Calling on already moounted instance is not allowed and will result in an error. To move the instance, dismount first, then mount using a new target.
+
+###### dismount(): DVSection
+
+Removes the DV Section from the page (the mount element is left intact); after dismounting, the instance is available to be mounted on the new target.
+
+```js
+// index.js
+const dv: DVSection = new DQV.Section({ ... });
+dv.mount(element1);
+                                       
+dv.dismount().mount(element2);
+```
+
+###### destroy(): DVSection
+
+Removes the DV Section at its mount element from the page; after destroying, the instance is available to be mounted on the new target.
+
+```js
+// index.js
+const dv: DVSection = new DQV.Section({ ... });
+dv.mount(element1);
+                                       
+dv.destroy().mount(element2);
+```
+
+###### remount(): DVSection
+
+A shortcut to dismount and mount the DV Section on the same element. 
+
+```
+// index.js
+const dv: DVSection = new DQV.Section({ ... });
+dv.mount(element);
+
+dv.remount(element);
+```
 
 ###### duplicate(): DVSection
 
@@ -471,31 +508,6 @@ dv.clone().mount(element2);
 ```
 
 If the original `data` object is modified, the changes will affect all copies of the DV Section. Only works if `data` is set using a setter, not through a Promise.
-
-###### dismount(): DVSection
-
-Removes the DV Section from the page; after dismounting, the instance is available to be mounted on the new target.
-
-```js
-// index.js
-// index.js
-const dv: DVSection = new DQV.Section({ ... });
-dv.mount(element1);
-                                       
-dv.dismount().mount(element2);
-```
-
-###### remount(): DVSection
-
-A shortcut to dismount and mount the DV Section on the same element. 
-
-```
-// index.js
-const dv: DVSection = new DQV.Section({ ... });
-dv.mount(element);
-
-dv.remount(element);
-```
 
 ##### DVChart
 
