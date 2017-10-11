@@ -697,3 +697,18 @@ const dvsection = DQV.sections['dv2'];
 const chart: DVChart = dvsection.charts['chart2'];
 const highchart = chart.highchart; // returns an instance of Highcharts chart
 ```
+### Future Enhancements
+
+### Deep linking
+
+Allow to deep link objects on global scope in declarative mode:
+
+```html
+// index.html
+
+<dv-section dv-data="main.container.one.data" id="dv1">
+  
+  <dv-chart dv-config="main.article.charts.config"></dv-chart>
+</dv-section>
+```
+
