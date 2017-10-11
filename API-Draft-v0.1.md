@@ -28,12 +28,12 @@ window.dvChartConfig1 = {
 </script>
 <script src="https://eccc.cdn.ca/dqv@1.0.0.js"></script>
 
-<div dv-section dv-data="dvData1" id="dv1">
+<dv-section dv-data="dvData1" id="dv1">
   <h2>{{ title }}</h2>
   <p>{{ message }}</p>
   
   <dv-chart dv-config="dvChartConfig1"></dv-chart>
-</div>
+</dv-section>
 ```
 
 The chart data can be referenced separately from the chart's config object:
@@ -60,11 +60,12 @@ window.dvChartData2 = [[29.9, 71.5, 106.4, 129.2, 144.0, 176.0, 135.6, 148.5, 21
 </script>
 <script src="https://eccc.cdn.ca/dqv@1.0.0.js"></script>
 
-<div dv-section dv-data="dvData2" id="dv2">
+<dv-section dv-data="dvData2" id="dv2">
   <h2>{{ title }}</h2>
   <p>{{ message }}</p>
   
   <dv-chart dv-data="dvChartData2" dv-config="dvChartConfig2"></dv-chart>
+</dv-section>
 ```
 
 When creating a standalone chart without a template section, there is no need to provide data object to the `dv-section`:
@@ -86,9 +87,9 @@ window.getDVChartConfig4_1 = () => ({
 </script>
 <script src="https://eccc.cdn.ca/dqv@1.0.0.js"></script>
 
-<div dv-section>  
+<dv-section>  
   <dv-chart dv-config="getDVChartConfig4_1()"></dv-chart>
-</div>
+</dv-section>
 ```
 
 Just a template, without a chart:
@@ -103,10 +104,10 @@ window.getDVData4_2 = {
 </script>
 <script src="https://eccc.cdn.ca/dqv@1.0.0.js"></script>
 
-<div dv-section dv-data="dvData4_2">  
+<dv-section dv-data="dvData4_2">  
   {{ title }}
   {{ message }}
-</div>
+</dv-section>
 ```
 
 No extra JavaScript code is required with this setup - DV Sections will be auto-bootstrapped when their respective data/configs become available.
@@ -135,13 +136,13 @@ If there are several charts in a DV Template, each DV Chart needs to be created 
 ```js
 // index.js
 const template = `
-  <div id="dv5">
+  <dv-section id="dv5">
     <h2>{{ title }}</h2>
     <p>{{ message }}</p>
   
     <dv-chart id="dvChart5_1"></dv-chart>
     <dv-chart id="dvChart5_2"></dv-chart>
-  </div>
+  </dv-section>
 `;
 
 const data = {
@@ -168,8 +169,13 @@ const chartConfig = {
 const dvchart1: DVChart = new DQV.Chart({ id: 'dvChart5_1', config: chartConfig.dvChart5_1 });
 const dvchart2: DVChart = new DQV.Chart({ id: 'dvChart5_2', config: chartConfig.dvChart5_2 });
 
+const charts = {
+    dvChart5_1: dvchart1,
+    dvChart5_2: dvchart2
+};
+
 // create a new DV Section and pass the charts into it
-const dvsection: DVTemplate = new DQV.Section({ template, data, charts: [dvchart1, dvchart2] });
+const dvsection: DVTemplate = new DQV.Section({ template, data, charts });
 
 // mount it to an HTML element
 dvsection.mount(document.getElementById('dvMountPoint1'));
@@ -184,9 +190,7 @@ dvchart.config = chartConfig;
 const dvSection: DVSection = new DQV.Section();
 dvSection.data = data
 dvSection.template = template
-dvSection.charts = chart;
-// or 
-dvSection.charts = [chart];
+dvSection.charts = { id: dvchart };
 
 dvSection.mount(document.getElementById('dvMountPoint1'));
 ```
@@ -195,9 +199,9 @@ If chart data is not supplied with the chart config, it needs to be set separate
 
 ```js
 // index.js
-const template = `<div id="dv6">
+const template = `<dv-section id="dv6">
   <dv-chart id="dvChart6"></dv-chart>
-</div>`;
+</dv-section>`;
 
 const chartConfig = {
       xAxis: {
@@ -220,7 +224,7 @@ const dvchart: DVChart = new DQV.Chart({ id: 'dvChart6', config: chartConfig, da
 
 const dv: DVSection = new DQV.Section();
 dv.template = template
-dv.charts = dvchart;
+dv.charts = { dvChart6: dvchart };
 ```
 
 Setting `data()`, `template()` ,or `charts` after the DV Section is mounted, will re-compile and re-mount the instance.
@@ -245,12 +249,12 @@ Templates are defined on the HTML page, but data and chart configs are supplied 
 // index.html
 <script src="https://eccc.cdn.ca/dqv@1.0.0.js"></script>
 
-<div dv-section id="dv8">
+<dv-section id="dv8">
   <h2>{{ title }}</h2>
   <p>{{ message }}</p>
   
   <dv-chart id="dvChart8"></dv-chart>
-</div>
+</dv-section>
 ```
 
 ```js
@@ -282,7 +286,7 @@ const dvchart: DVChart = new DQV.Chart({ id: 'dvChart8', config: chartConfig, da
 
 const dvsection = DQV.sections['dv8'];
 dv.data = data;
-dv.charts = dvchart;
+dv.charts = { dvChart8: dvchart };
 
 // a DV instance will auto-mount when all four components are provided (data, template, chartConfig, and chartData).
 ```
@@ -293,13 +297,13 @@ dv.charts = dvchart;
 
 ##### dv-section
 
-Marks the root node of a DV Section. Each DV Section must be marked with `dv-section`. Nesting DV Sections is not allowed.
+Marks the root node of a DV Section. Each DV Section must start with `dv-section` even when setting templates programmatically. Nesting DV Sections is not allowed.
 
 ```html
 // index.html
-<div dv-section>
+<dv-section>
   {{ message }}
-</div>
+</dv-section>
 ```
 
 ##### id: string
@@ -308,9 +312,9 @@ Used to retrieve a DV Section using an API call.
 
 ```html
 // index.html
-<div dv-section id="dv1">
+<dv-section id="dv1">
   {{ message }}
-</div>
+</dv-section>
 ```
 
 ```js
@@ -324,9 +328,9 @@ Points to the data source (object) for the DV instance on the global scope.
 
 ```html
 // index.html
-<div dv-section dv-data='dataOjbect'>
+<dv-section dv-data='dataOjbect'>
   {{ message }}
-</div>
+</dv-section>
 ```
 
 ##### [dv-chart] id: string
@@ -335,9 +339,9 @@ Used to set chart's config and data object; the Highcharts reference can be retr
 
 ```html
 // index.html
-<div dv-section id="dv2">
-  <dv-chart dv-chart-id="chart2"></dv-chart>
-</div>
+<dv-section id="dv2">
+  <dv-chart id="chart2"></dv-chart>
+</dv-section>
 ```
 
 ```js
@@ -345,6 +349,10 @@ Used to set chart's config and data object; the Highcharts reference can be retr
 const dvsection = DQV.sections['dv2'];
 const chart: DVChart = dvsection.charts['chart2'];
 const highchart = chart.highchart; // returns an instance of Highcharts chart
+
+// or
+
+const chart: DVChart = DQV.charts['chart2'];
 ```
 
 ##### [dv-chart] dv-config: string
@@ -353,9 +361,9 @@ Points to the data source (object) for the DV Chart on the global scope. It's po
 
 ```html
 // index.html
-<div dv-section>
+<dv-section>
   <dv-chart dv-config="configObject"></dv-chart>
-</div>
+</dv-section>
 ```
 
 ##### [dv-chart] dv-data: string
@@ -364,9 +372,9 @@ Points to the data source (object) for the DV Chart on the global scope. A chart
 
 ```html
 // index.html
-<div dv-section>
+<dv-section>
   <dv-chart dv-config="configObject" dv-data="dataObject"></dv-chart>
-</div>
+</dv-section>
 ```
 
 #### Programmatic
@@ -381,7 +389,7 @@ Creates a new instance of DV Section; takes a single optional argument in the fo
 id: string, // generated or pulled from the declarative template if not provided
 template: string | Promise<string>, // valid HTML string
 data: object | Promise<object>, // free form object to provide data to the template,
-charts: DVChart | DVChart[],
+charts: { [name: string]: DVChart },
 automount: HTMLElement // if provided, the section will mount immediatelly
 ```
 
@@ -430,14 +438,14 @@ const dv: DVSection = new DQV.Section({ ... });
 dv.setData(new Promise(resolve => resolve('{ message: "hello" }')));
 ```
 
-###### charts: DVChart | DVChart[]
+###### charts: { [name: string]: DVChart }
 
-Sets charts that are referenced by the section's template (it's possible to provide chart data in its config), re-compiles, and re-mounts it:
+Sets all charts that are referenced by the section's template, overriding any existing ones (it's possible to provide chart data in its config), re-compiles, and re-mounts it:
 
 ```js
 // index.js
 const dv: DVSection = new DQV.Section({ ... });
-dv.charts = charts;
+dv.charts = { chardId1: chart1, chartId2: chart2 };
 ```
 
 Can be used to retrieve an instance of DV Chart:
@@ -446,6 +454,17 @@ Can be used to retrieve an instance of DV Chart:
 // index.js
 const dvchart = dv.charts['dvchartid'];
 ```
+
+###### addChart: DVChart | DVChart[]
+
+Adds a single or a collection of charts to the existing section charts.
+
+```js
+// index.js
+const dv: DVSection = new DQV.Section({ ... });
+dv.addChart(dvchart);
+```
+
 
 ###### mount(element: HTMLelement): DVSection
 
@@ -550,7 +569,7 @@ const dvchart: DVChart = new DQV.Chart();
 dvchart.config = newConfig;
 
 const dv: DVSection = new DQV.Section({ ... });
-dv.charts = dvchart;
+dv.charts = { [dvchart.id]: dvchart };
 ```
 
 Setting the `config` value will update the chart's appearance by calling `.update()` internally.
@@ -579,7 +598,7 @@ const dvchart: DVChart = new DQV.Chart();
 dvchart.setConfig(newConfig);
 
 const dv: DVSection = new DQV.Section({ ... });
-dv.charts = dvchart;
+dv.charts = { [dvchart.id]: dvchart };
 ```
 
 This call will update the chart's appearance by calling `.update()` internally.
@@ -603,7 +622,7 @@ const dvchart: DVChart = new DQV.Chart({ config: newConfig });
 dvchart.data = newData;
 
 const dv: DVSection = new DQV.Section({ ... });
-dv.charts = dvchart;
+dv.charts = { [dvchart.id]: dvchart };
 ```
 
 Setting the `data` value will update the chart's appearance by calling `.update()` internally.
@@ -627,7 +646,7 @@ const dvchart: DVChart = new DQV.Chart({ config: newConfig });
 dvchart.setData(newData);
 
 const dv: DVSection = new DQV.Section({ ... });
-dv.charts = dvchart;
+dv.charts = { [dvchart.id]: dvchart };
 ```
 
 This call will update the chart's appearance by calling `.update()` internally.
@@ -638,13 +657,13 @@ Creates a shallow copy of the current DV Chart with a new id.
 
 ```js
 // index.js
-const dvchart: DVChart = new DQV.Chart({ config: newConfig });
-dvchart.data = newData;
+const dvchart1: DVChart = new DQV.Chart({ config: newConfig });
+dvchart1.data = newData;
                                        
-const dvchart2 = dvchart.clone();
+const dvchart2 = dvchart1.clone();
 
 const dv: DVSection = new DQV.Section({ ... });
-dv.charts = [dvchart, dvchart2];
+dv.charts = { [dvchart1.id]: dvchart1, [dvchart2.id]: dvchart };
 ```
 If the original `data` or `config` values are modified, it will affect all duplicates.
 Only works if `data` or `config` values are set using a setter, not through a Promise.
