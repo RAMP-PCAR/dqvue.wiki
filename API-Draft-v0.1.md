@@ -670,12 +670,11 @@ Only works if `data` or `config` values are set using a setter, not through a Pr
 
 Need to call `update` on the DVChart instance or `remount` on its parent DVSection instance to have the changes to the `config` or `data` properties reflected on the page. Highcharts does create direct binding and cannot detect changes automatically.
 
-###### update(): void
+###### refresh(): void
 
-Reloads the Highcharts instance by providing it with the updated `config` object.
-Highcharts does create direct binding and cannot detect changes to the `config` and `data` properties automatically.
+Reloads the Highcharts instance reflowing the chart if its container changed dimensions. Highcharts does create direct binding and cannot detect changes to the `config` and `data` properties automatically.
 
-This is cheaper then calling `remount` on the parent DV Instance if only the chart data has changed.
+This is cheaper then calling `remount` on the parent DV Instance.
 
 ```js
 // index.js
@@ -684,7 +683,7 @@ const dv: DVSection = new DQV.Section({ charts: dvchart });
 
 newConfig.title = 'new title';
 
-dvchart.update();
+dvchart.refresh();
 ```
 
 ###### highchart: Highcharts
