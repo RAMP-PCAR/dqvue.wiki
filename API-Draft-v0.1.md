@@ -125,8 +125,7 @@ The template, data and chart config can be provided using API calls. DQV exposes
 
 If there are several charts in a DV Template, each DV Chart needs to be created separately.
 
-##### Important
-The section template should contain exactly one root element.
+> The section template should contain exactly one root element.
 
 ```html
 // index.html
@@ -401,8 +400,7 @@ const dv: DVSection = new DQV.Section({ template, data, charts });
 
 Sets the section's template, re-compiles, and re-mounts it:
 
-####### Important
-The section template should contain exactly one root element.
+> The section template should contain exactly one root element.
 
 ```js
 // index.js
@@ -414,8 +412,7 @@ dv.template = newTemplate;
 
 In cases when the template value is returned by an external promise, use the `setTemplate` function.
 
-####### Important
-The section template should contain exactly one root element.
+> The section template should contain exactly one root element.
 
 ```js
 // index.js
