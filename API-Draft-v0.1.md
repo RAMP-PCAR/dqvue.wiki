@@ -125,6 +125,9 @@ The template, data and chart config can be provided using API calls. DQV exposes
 
 If there are several charts in a DV Template, each DV Chart needs to be created separately.
 
+### Important
+The section template should contain exactly one root element.
+
 ```html
 // index.html
 <script src="https://eccc.cdn.ca/dqv@1.0.0.js"></script>
